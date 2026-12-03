@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수행평가 체크 도우미</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>수행평가 체크 도우미</h1>
+  <p class="sub">학생 명단과 수행평가를 넣고, 누가 냈는지 표시합니다. 자료는 이 화면 안에만 있고 어디로도 보내지 않아요.</p>
+</header>
+
+<main class="page">
+  <p class="notice" role="note"><strong>저장은 직접 하세요.</strong> 이 화면은 자료를 자동으로 남기지 않습니다. 끝나기 전에 「파일로 저장」을 누르고, 이름을 넣었다면 파일은 선생님 컴퓨터에만 두세요.</p>
+
+  <section class="panel" aria-labelledby="h-file">
+    <h2 id="h-file">파일</h2>
+    <div class="row">
+      <button type="button" id="saveBtn" class="primary">파일로 저장</button>
+      <label class="filebtn" for="loadFile">저장한 파일 불러오기</label>
+      <input type="file" id="loadFile" accept=".json,application/json">
+    </div>
+    <p id="fileMsg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-dead">
+    <h2 id="h-dead">기한 한눈에 보기</h2>
+    <label for="baseDate">기준 날짜 (처음에는 오늘 날짜예요)</label>
+    <input type="date" id="baseDate">
+    <div id="deadlines" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-class">
+    <h2 id="h-class">1. 학급과 학생</h2>
+    <label for="className">학급 이름</label>
+    <input type="text" id="className" maxlength="20" autocomplete="off" placeholder="예: 1학년 1반">
+    <label for="studentsText">학생 (한 줄에 한 명: 번호, 띄어쓰기, 이름)</label>
+    <textarea id="studentsText" rows="6" placeholder="1 학생A&#10;2 학생B&#10;3&#10;(이름은 비워도 돼요)"></textarea>
+    <p id="studentMsg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-task">
+    <h2 id="h-task">2. 수행평가</h2>
+    <div id="tasks"></div>
+    <button type="button" id="addTask" class="small add">수행평가 더하기</button>
+    <p id="taskMsg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-table">
+    <h2 id="h-table">3. 제출 표시</h2>
+    <p class="hint">낸 날을 고르면 제출로 셉니다. 비워 두면 미제출입니다. 「오늘」을 누르면 오늘 날짜가 들어가요.</p>
+    <div id="summary" class="summary" role="status" aria-live="polite"></div>
+    <div class="tablewrap"><table id="grid"></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-score">
+    <h2 id="h-score">4. 점수 입력</h2>
+    <p class="hint">기준마다 점수를 넣습니다. 비워 두면 아직 안 넣은 것으로 보고, 0점으로 세지 않아요.</p>
+    <div id="scores"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-total">
+    <h2 id="h-total">5. 점수 합계</h2>
+    <div id="totals"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-check">
+    <h2 id="h-check">6. 기준 점검</h2>
+    <div id="checks" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
